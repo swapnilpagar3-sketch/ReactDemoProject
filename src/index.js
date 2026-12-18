@@ -11,28 +11,28 @@ import { resume } from 'react-dom/server';
 
 //Practise Code 31 : Import Custom Hooks from NPM in React
 
-function App() {
-    const [text, setText] = useState();
+//function App() {
+//    const [text, setText] = useState();
 
-    const { listen, stop } = useSpeechRecognition({
-        onResult: result => setText(result)
-    });
+//    const { listen, stop } = useSpeechRecognition({
+//        onResult: result => setText(result)
+//    });
 
-    return (
-        <div>
-            <h2>Converting the Speech to Text...</h2>
-            <textarea value={text}></textarea>
-            <p>
-                <button onClick={listen}>Listen</button>
-                <button onClick={stop}>Stop</button>
-            </p>
-        </div>
-    )
-}
+//    return (
+//        <div>
+//            <h2>Converting the Speech to Text...</h2>
+//            <textarea value={text}></textarea>
+//            <p>
+//                <button onClick={listen}>Listen</button>
+//                <button onClick={stop}>Stop</button>
+//            </p>
+//        </div>
+//    )
+//}
 
-const container = document.getElementById("root");
-const newroot = createRoot(container);
-newroot.render(<App></App>);
+//const container = document.getElementById("root");
+//const newroot = createRoot(container);
+//newroot.render(<App></App>);
 
 //Practise Code 30 : Custom Hooks In React
 
@@ -219,19 +219,19 @@ newroot.render(<App></App>);
 
 //Practise Code 28 : useEffect hook in React (Part 3)
 
-function Employee(){
-    const [employeeCount, setEmployeeCount] = useState(0);
+//function Employee(){
+//    const [employeeCount, setEmployeeCount] = useState(0);
 
-    //const[noOfDays, setNoOfDays] = useState(0); 
+//    //const[noOfDays, setNoOfDays] = useState(0); 
 
-    useEffect(() => {
-        alert('Coming from First Effect');
-        var handle = setInterval(getEmployeesCount,5000);
+//    useEffect(() => {
+//        alert('Coming from First Effect');
+//        var handle = setInterval(getEmployeesCount,5000);
 
-        return() => {
-            clearInterval(handle);  
-        }
-    }, []);
+//        return() => {
+//            clearInterval(handle);  
+//        }
+//    }, []);
 
     // useEffect(() => {
     //     alert('Coming from second Effect');
@@ -244,48 +244,48 @@ function Employee(){
     //     );
     // })
 
-    function getEmployeesCount(){
-        //alert('Getting the employees count');
-        fetch("https://localhost:7150/api/Employee")
-        .then(res => res.json())
-        .then(
-         (result) => {
-            setEmployeeCount(result.length);
-         }
-        );
-    }
+//    function getEmployeesCount(){
+//        //alert('Getting the employees count');
+//        fetch("https://localhost:7150/api/Employee")
+//        .then(res => res.json())
+//        .then(
+//         (result) => {
+//            setEmployeeCount(result.length);
+//         }
+//        );
+//    }
 
-    function navigateToDepartment(){
-        const container = document.getElementById("root");
-        const newroot = createRoot(container);
-        newroot.render(<Departments></Departments>);
-    }
+//    function navigateToDepartment(){
+//        const container = document.getElementById("root");
+//        const newroot = createRoot(container);
+//        newroot.render(<Departments></Departments>);
+//    }
 
-    return(
-        <div>
-            <h2>Welcome to Employee Component...</h2>
-            <p>
-                <label>Employee Count : <b>{employeeCount}</b></label>
-            </p>
-            {/* <p>
-                <label>Last Employee Added : <b>{noOfDays} days ago...</b></label>
-            </p> */}
-            <button onClick={navigateToDepartment}>Departments</button>
-        </div>
-    )
-}
+//    return(
+//        <div>
+//            <h2>Welcome to Employee Component...</h2>
+//            <p>
+//                <label>Employee Count : <b>{employeeCount}</b></label>
+//            </p>
+//            {/* <p>
+//                <label>Last Employee Added : <b>{noOfDays} days ago...</b></label>
+//            </p> */}
+//            <button onClick={navigateToDepartment}>Departments</button>
+//        </div>
+//    )
+//}
 
-function Departments(){
-    return(
-        <div>
-            <h2>Welcome to Departments Component...</h2>
-        </div>
-    )
-}
+//function Departments(){
+//    return(
+//        <div>
+//            <h2>Welcome to Departments Component...</h2>
+//        </div>
+//    )
+//}
 
-const container = document.getElementById("root");
-const newroot = createRoot(container);
-newroot.render(<Employee></Employee>);
+//const container = document.getElementById("root");
+//const newroot = createRoot(container);
+//newroot.render(<Employee></Employee>);
 
 //Practise Code 27 : useEffect hook in React
 
@@ -1441,863 +1441,674 @@ newroot.render(<Employee></Employee>);
 
 // Practise Code 16 : Use of Formik, yup validation
 
-// const validateEmployee = empData => {
-//     const errors={};
+//const validateEmployee = empData => {
+//    const errors={};
     
-//     if(!empData.Name){
-//         errors.Name = 'Please Enter Employee Name';
-//     }
-//     else if(empData.Name.length > 20){
-//         errors.Name = 'Employee Name should not exceed 20 characters';
-//     }
-//     if(!empData.Location){
-//         errors.Location = 'Please Enter Employee Location';
-//     }
+//    if(!empData.Name){
+//        errors.Name = 'Please Enter Employee Name';
+//    }
+//    else if(empData.Name.length > 20){
+//        errors.Name = 'Employee Name should not exceed 20 characters';
+//    }
+//    if(!empData.Location){
+//        errors.Location = 'Please Enter Employee Location';
+//    }
 
-//     if (!empData.EmailId) {
-//     errors.EmailId = 'Please Enter Email Id';
-//     }
-//     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(empData.EmailId)) {
-//         errors.EmailId = 'Please Enter a Valid Email Id';
-//     }
-//     return errors;
-// }
+//    if (!empData.EmailId) {
+//    errors.EmailId = 'Please Enter Email Id';
+//    }
+//    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(empData.EmailId)) {
+//        errors.EmailId = 'Please Enter a Valid Email Id';
+//    }
+//    return errors;
+//}
 
-// const EmployeeComponent = () => {
+//const EmployeeComponent = () => {
 
-//     return (
-//         <Formik
-//             initialValues={{
-//                 Id: '',
-//                 Name: '',
-//                 Location: '',
-//                 Salary: '',
-//                 EmailId: '',
-//                 Designation: 'SoftwareEngineer'
-//             }}
+//    return (
+//        <Formik
+//            initialValues={{
+//                Id: '',
+//                Name: '',
+//                Location: '',
+//                Salary: '',
+//                EmailId: '',
+//                Designation: 'SoftwareEngineer'
+//            }}
 
-//             validationSchema={yup.object({
-//                 Name: yup.string()
-//                     .max(20, 'Name should not exceed 20 characters')
-//                     .required('Please Enter Employee Name'),
+//            validationSchema={yup.object({
+//                Name: yup.string()
+//                    .max(20, 'Name should not exceed 20 characters')
+//                    .required('Please Enter Employee Name'),
 
-//                 Location: yup.string()
-//                     .required('Please Enter Employee Location'),
+//                Location: yup.string()
+//                    .required('Please Enter Employee Location'),
 
-//                 EmailId: yup.string()
-//                     .email('Invalid Email Address')
-//                     .required('Please Enter Email Id')
-//             })}
+//                EmailId: yup.string()
+//                    .email('Invalid Email Address')
+//                    .required('Please Enter Email Id')
+//            })}
 
-//             onSubmit={(values) => {
-//                 alert(JSON.stringify(values));
-//             }}>
-//                 {
-//                     props=>(
-//                         <div>
+//            onSubmit={(values) => {
+//                alert(JSON.stringify(values));
+//            }}>
+//                {
+//                    props=>(
+//                        <div>
 
-//                 <h2>New Employee Form...</h2>
+//                <h2>New Employee Form...</h2>
 
-//                 {/* Use Form instead of normal HTML form */}
-//                 <Form>
+//                {/* Use Form instead of normal HTML form */}
+//                <Form>
 
-//                     <p>
-//                         <label>
-//                             Employee Id :
-//                         </label>
+//                    <p>
+//                        <label>
+//                            Employee Id :
+//                        </label>
 
-//                         <Field
-//                             name="Id"
-//                             type="text"
-//                         />
-//                     </p>
-
-
-//                     <p>
-//                         <label>
-//                             Employee Name :
-//                         </label>
-
-//                         <Field
-//                             name="Name"
-//                             type="text"
-//                         />
-
-//                         <br />
-
-//                         <ErrorMessage
-//                             name="Name"
-//                             component="div"
-//                         />
-//                     </p>
+//                        <Field
+//                            name="Id"
+//                            type="text"
+//                        />
+//                    </p>
 
 
-//                     <p>
-//                         <label>
-//                             Employee Location :
-//                         </label>
+//                    <p>
+//                        <label>
+//                            Employee Name :
+//                        </label>
 
-//                         <Field
-//                             name="Location"
-//                             type="text"
-//                         />
+//                        <Field
+//                            name="Name"
+//                            type="text"
+//                        />
 
-//                         <br />
+//                        <br />
 
-//                         <ErrorMessage
-//                             name="Location"
-//                             component="div"
-//                         />
-//                     </p>
-
-
-//                     <p>
-//                         <label>
-//                             Employee Salary :
-//                         </label>
-
-//                         <Field
-//                             name="Salary"
-//                             type="text"
-//                         />
-//                     </p>
+//                        <ErrorMessage
+//                            name="Name"
+//                            component="div"
+//                        />
+//                    </p>
 
 
-//                     <p>
-//                         <label>
-//                             Employee Email Id :
-//                         </label>
+//                    <p>
+//                        <label>
+//                            Employee Location :
+//                        </label>
 
-//                         <Field
-//                             name="EmailId"
-//                             type="text"
-//                         />
+//                        <Field
+//                            name="Location"
+//                            type="text"
+//                        />
 
-//                         <br />
+//                        <br />
 
-//                         <ErrorMessage
-//                             name="EmailId"
-//                             component="div"
-//                         />
-//                     </p>
-
-
-//                     <p>
-//                         <label>
-//                             Employee Designation :
-//                         </label>
-
-//                         <Field
-//                             name="Designation"
-//                             as="select"
-//                         >
-//                             <option value="SoftwareEngineer">
-//                                 Software Engineer
-//                             </option>
-
-//                             <option value="SeniorSoftwareEngineer">
-//                                 Senior Software Engineer
-//                             </option>
-
-//                             <option value="Lead">
-//                                 Lead
-//                             </option>
-//                         </Field>
-//                     </p>
+//                        <ErrorMessage
+//                            name="Location"
+//                            component="div"
+//                        />
+//                    </p>
 
 
-//                     <button type="submit" disabled={!props.isValid}>
-//                         Create
-//                     </button>
+//                    <p>
+//                        <label>
+//                            Employee Salary :
+//                        </label>
 
-//                 </Form>
-
-//             </div>
-//                     )
-//                 }
-//         </Formik>
-//     );
-// };
+//                        <Field
+//                            name="Salary"
+//                            type="text"
+//                        />
+//                    </p>
 
 
-// const element = <EmployeeComponent />;
+//                    <p>
+//                        <label>
+//                            Employee Email Id :
+//                        </label>
 
-// const container = document.getElementById('root');
+//                        <Field
+//                            name="EmailId"
+//                            type="text"
+//                        />
 
-// const newroot = createRoot(container);
+//                        <br />
 
-// newroot.render(element);
+//                        <ErrorMessage
+//                            name="EmailId"
+//                            component="div"
+//                        />
+//                    </p>
+
+
+//                    <p>
+//                        <label>
+//                            Employee Designation :
+//                        </label>
+
+//                        <Field
+//                            name="Designation"
+//                            as="select"
+//                        >
+//                            <option value="SoftwareEngineer">
+//                                Software Engineer
+//                            </option>
+
+//                            <option value="SeniorSoftwareEngineer">
+//                                Senior Software Engineer
+//                            </option>
+
+//                            <option value="Lead">
+//                                Lead
+//                            </option>
+//                        </Field>
+//                    </p>
+
+
+//                    <button type="submit" disabled={!props.isValid}>
+//                        Create
+//                    </button>
+
+//                </Form>
+
+//            </div>
+//                    )
+//                }
+//        </Formik>
+//    );
+//};
+
+
+//const element = <EmployeeComponent />;
+
+//const container = document.getElementById('root');
+
+//const newroot = createRoot(container);
+
+//newroot.render(element);
 
 // Practise Code 15 : Building forms in React
 
-// class EmployeeComponent extends React.Component {
+//class EmployeeComponent extends React.Component {
 
-//     constructor(props) {
-//         super(props);
+//    constructor(props) {
+//        super(props);
 
-//         this.state = {
-//             employee: {
-//                 Id: '',
-//                 Name: '',
-//                 Location: '',
-//                 Salary: ''
-//             }
-//         };
-//     }
+//        this.state = {
+//            employee: {
+//                Id: '',
+//                Name: '',
+//                Location: '',
+//                Salary: ''
+//            }
+//        };
+//    }
 
-//     changeHandler = (e) => {
+//    changeHandler = (e) => {
 
-//         const name = e.target.name;
-//         const value = e.target.value;
+//        const name = e.target.name;
+//        const value = e.target.value;
 
-//         this.setState({
-//             employee: {
-//                 ...this.state.employee,
-//                 [name]: value
-//             }
-//         });
-//     };
+//        this.setState({
+//            employee: {
+//                ...this.state.employee,
+//                [name]: value
+//            }
+//        });
+//    };
 
-//     onCreateEmployee = () => {
+//    onCreateEmployee = () => {
 
-//         console.log(this.state.employee);
+//        console.log(this.state.employee);
 
-//     };
+//    };
 
-//     render() {
+//    render() {
 
-//         return (
-//             <div>
+//        return (
+//            <div>
 
-//                 <h2>New Employee Form...</h2>
+//                <h2>New Employee Form...</h2>
 
-//                 <form>
+//                <form>
 
-//                     <p>
-//                         <label>
-//                             Employee Id :
-//                             <input
-//                                 type="text"
-//                                 name="Id"
-//                                 value={this.state.employee.Id}
-//                                 onChange={this.changeHandler}
-//                             />
-//                         </label>
-//                     </p>
+//                    <p>
+//                        <label>
+//                            Employee Id :
+//                            <input
+//                                type="text"
+//                                name="Id"
+//                                value={this.state.employee.Id}
+//                                onChange={this.changeHandler}
+//                            />
+//                        </label>
+//                    </p>
 
-//                     <p>
-//                         <label>
-//                             Employee Name :
-//                             <input
-//                                 type="text"
-//                                 name="Name"
-//                                 value={this.state.employee.Name}
-//                                 onChange={this.changeHandler}
-//                             />
-//                         </label>
-//                     </p>
+//                    <p>
+//                        <label>
+//                            Employee Name :
+//                            <input
+//                                type="text"
+//                                name="Name"
+//                                value={this.state.employee.Name}
+//                                onChange={this.changeHandler}
+//                            />
+//                        </label>
+//                    </p>
 
-//                     <p>
-//                         <label>
-//                             Employee Location :
-//                             <input
-//                                 type="text"
-//                                 name="Location"
-//                                 value={this.state.employee.Location}
-//                                 onChange={this.changeHandler}
-//                             />
-//                         </label>
-//                     </p>
+//                    <p>
+//                        <label>
+//                            Employee Location :
+//                            <input
+//                                type="text"
+//                                name="Location"
+//                                value={this.state.employee.Location}
+//                                onChange={this.changeHandler}
+//                            />
+//                        </label>
+//                    </p>
 
-//                     <p>
-//                         <label>
-//                             Employee Salary :
-//                             <input
-//                                 type="text"
-//                                 name="Salary"
-//                                 value={this.state.employee.Salary}
-//                                 onChange={this.changeHandler}
-//                             />
-//                         </label>
-//                     </p>
+//                    <p>
+//                        <label>
+//                            Employee Salary :
+//                            <input
+//                                type="text"
+//                                name="Salary"
+//                                value={this.state.employee.Salary}
+//                                onChange={this.changeHandler}
+//                            />
+//                        </label>
+//                    </p>
 
-//                 </form>
+//                </form>
 
-//                 <button onClick={this.onCreateEmployee}>
-//                     Create
-//                 </button>
+//                <button onClick={this.onCreateEmployee}>
+//                    Create
+//                </button>
 
-//             </div>
-//         );
-//     }
-// }
+//            </div>
+//        );
+//    }
+//}
 
-// const element = <EmployeeComponent />;
+//const element = <EmployeeComponent />;
 
-// const container = document.getElementById('root');
+//const container = document.getElementById('root');
 
-// const newroot = createRoot(container);
+//const newroot = createRoot(container);
 
-// newroot.render(element);
+//newroot.render(element);
 
 //Practise Code 14 : Send POST request from React Application to REST API
 
-// class EmployeeComponent extends React.Component {
+//class EmployeeComponent extends React.Component {
 
-//     constructor(props) {
-//         super(props);
+//    constructor(props) {
+//        super(props);
 
-//         this.state = {
-//             message: ''
-//         };
+//        this.state = {
+//            message: ''
+//        };
 
-//         // Create refs
-//         this.idRef = React.createRef();
-//         this.nameRef = React.createRef();
-//         this.locationRef = React.createRef();
-//         this.salaryRef = React.createRef();
-//     }
+//        // Create refs
+//        this.idRef = React.createRef();
+//        this.nameRef = React.createRef();
+//        this.locationRef = React.createRef();
+//        this.salaryRef = React.createRef();
+//    }
 
-//     onCreateEmployee = () => {
+//    onCreateEmployee = () => {
 
-//         let empInfo = {
-//             Id: this.idRef.current.value,
-//             Name: this.nameRef.current.value,
-//             Location: this.locationRef.current.value,
-//             Salary: this.salaryRef.current.value
-//         };
+//        let empInfo = {
+//            Id: this.idRef.current.value,
+//            Name: this.nameRef.current.value,
+//            Location: this.locationRef.current.value,
+//            Salary: this.salaryRef.current.value
+//        };
 
-//         fetch('https://localhost:7150/api/Employee', {
-//             method: 'POST',
+//        fetch('https://localhost:7150/api/Employee', {
+//            method: 'POST',
 
-//             headers: {
-//                 'Content-Type': 'application/json'
-//             },
+//            headers: {
+//                'Content-Type': 'application/json'
+//            },
 
-//             body: JSON.stringify(empInfo)
-//         })
-//         .then(response => {
+//            body: JSON.stringify(empInfo)
+//        })
+//        .then(response => {
 
-//             if (!response.ok) {
-//                 throw new Error('Failed to create employee');
-//             }
+//            if (!response.ok) {
+//                throw new Error('Failed to create employee');
+//            }
 
-//             return response.json();
-//         })
-//         .then(result => {
+//            return response.json();
+//        })
+//        .then(result => {
 
-//             this.setState({
-//                 message: 'New Employee is Created Successfully'
-//             });
+//            this.setState({
+//                message: 'New Employee is Created Successfully'
+//            });
 
-//         })
-//         .catch(error => {
+//        })
+//        .catch(error => {
 
-//             console.error('Error:', error);
+//            console.error('Error:', error);
 
-//             this.setState({
-//                 message: 'Error while creating Employee'
-//             });
-//         });
-//     }
+//            this.setState({
+//                message: 'Error while creating Employee'
+//            });
+//        });
+//    }
 
-//     render() {
+//    render() {
 
-//         return (
-//             <div>
+//        return (
+//            <div>
 
-//                 <h1>Employee Component...</h1>
+//                <h1>Employee Component...</h1>
 
-//                 <h2>Please Enter Employee Details...</h2>
+//                <h2>Please Enter Employee Details...</h2>
 
-//                 <p>
-//                     <label>
-//                         Employee Id :
-//                         <input
-//                             type="text"
-//                             ref={this.idRef}
-//                         />
-//                     </label>
-//                 </p>
+//                <p>
+//                    <label>
+//                        Employee Id :
+//                        <input
+//                            type="text"
+//                            ref={this.idRef}
+//                        />
+//                    </label>
+//                </p>
 
-//                 <p>
-//                     <label>
-//                         Employee Name :
-//                         <input
-//                             type="text"
-//                             ref={this.nameRef}
-//                         />
-//                     </label>
-//                 </p>
+//                <p>
+//                    <label>
+//                        Employee Name :
+//                        <input
+//                            type="text"
+//                            ref={this.nameRef}
+//                        />
+//                    </label>
+//                </p>
 
-//                 <p>
-//                     <label>
-//                         Employee Location :
-//                         <input
-//                             type="text"
-//                             ref={this.locationRef}
-//                         />
-//                     </label>
-//                 </p>
+//                <p>
+//                    <label>
+//                        Employee Location :
+//                        <input
+//                            type="text"
+//                            ref={this.locationRef}
+//                        />
+//                    </label>
+//                </p>
 
-//                 <p>
-//                     <label>
-//                         Employee Salary :
-//                         <input
-//                             type="text"
-//                             ref={this.salaryRef}
-//                         />
-//                     </label>
-//                 </p>
+//                <p>
+//                    <label>
+//                        Employee Salary :
+//                        <input
+//                            type="text"
+//                            ref={this.salaryRef}
+//                        />
+//                    </label>
+//                </p>
 
-//                 <button onClick={this.onCreateEmployee}>
-//                     Create
-//                 </button>
+//                <button onClick={this.onCreateEmployee}>
+//                    Create
+//                </button>
 
-//                 <p>
-//                     <b>{this.state.message}</b>
-//                 </p>
+//                <p>
+//                    <b>{this.state.message}</b>
+//                </p>
 
-//             </div>
-//         );
-//     }
-// }
+//            </div>
+//        );
+//    }
+//}
 
-// const element = <EmployeeComponent />;
+//const element = <EmployeeComponent />;
 
-// const container = document.getElementById('root');
+//const container = document.getElementById('root');
 
-// const newroot = createRoot(container);
+//const newroot = createRoot(container);
 
-// newroot.render(element);
+//newroot.render(element);
 
 //Practise Code 13 : Call REST API from React
 
-// class EmployeeComponent extends React.Component {
-//   constructor(props) {
-//     super(props);
-//     this.state = {
-//       employees: []
-//     };
-//   }
+//class EmployeeComponent extends React.Component {
+//  constructor(props) {
+//    super(props);
+//    this.state = {
+//      employees: []
+//    };
+//  }
 
-//   componentDidMount() {
-//     fetch("https://localhost:7150/api/Employee")
-//       .then(res => res.json())
-//       .then(result => {
-//         this.setState({ employees: result });
-//       })
-//       .catch(error => console.error("Error fetching employees:", error));
-//   }
+//  componentDidMount() {
+//    fetch("https://localhost:7150/api/Employee")
+//      .then(res => res.json())
+//      .then(result => {
+//        this.setState({ employees: result });
+//      })
+//      .catch(error => console.error("Error fetching employees:", error));
+//  }
 
-//   render() {
-//     return (
-//       <div style={{ padding: '20px' }}>
-//         <h2>Employee Details...</h2>
-//         <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
-//           <thead>
-//             <tr>
-//               <th>Id</th>
-//               <th>Name</th>
-//               <th>Location</th>
-//               <th>Salary</th>
-//             </tr>
-//           </thead>
-//           <tbody>
-//             {this.state.employees.map(emp => (
-//               <tr key={emp.id}>
-//                 <td>{emp.id}</td>
-//                 <td>{emp.name}</td>
-//                 <td>{emp.location}</td>
-//                 <td>{emp.salary}</td>
-//               </tr>
-//             ))}
-//           </tbody>
-//         </table>
-//       </div>
-//     );
-//   }
-// }
+//  render() {
+//    return (
+//      <div style={{ padding: '20px' }}>
+//        <h2>Employee Details...</h2>
+//        <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
+//          <thead>
+//            <tr>
+//              <th>Id</th>
+//              <th>Name</th>
+//              <th>Location</th>
+//              <th>Salary</th>
+//            </tr>
+//          </thead>
+//          <tbody>
+//            {this.state.employees.map(emp => (
+//              <tr key={emp.id}>
+//                <td>{emp.id}</td>
+//                <td>{emp.name}</td>
+//                <td>{emp.location}</td>
+//                <td>{emp.salary}</td>
+//              </tr>
+//            ))}
+//          </tbody>
+//        </table>
+//      </div>
+//    );
+//  }
+//}
 
-// const element = <EmployeeComponent />;
-// const container = document.getElementById('root');
-// const newroot = createRoot(container);
-// newroot.render(element);
+//const element = <EmployeeComponent />;
+//const container = document.getElementById('root');
+//const newroot = createRoot(container);
+//newroot.render(element);
 
 //Practise Code 12 : Iterating through Lists in React
 
-// function Employee(props){
-//   return <div style={{border:"3px solid red"}}>
-//     <p>
-//       <lable>Employee Id : <b>{props.data.Id}</b></lable>
-//     </p>
-//     <p>
-//       <lable>Employee Name : <b>{props.data.Name}</b></lable>
-//     </p>
-//     <p>
-//       <lable>Employee Location : <b>{props.data.Location}</b></lable>
-//     </p>
-//     <p>
-//       <lable>Employee Salary : <b>{props.data.Salary}</b></lable>
-//     </p>
-//   </div>
-// }
+//function Employee(props){
+//  return <div style={{border:"3px solid red"}}>
+//    <p>
+//      <lable>Employee Id : <b>{props.data.Id}</b></lable>
+//    </p>
+//    <p>
+//      <lable>Employee Name : <b>{props.data.Name}</b></lable>
+//    </p>
+//    <p>
+//      <lable>Employee Location : <b>{props.data.Location}</b></lable>
+//    </p>
+//    <p>
+//      <lable>Employee Salary : <b>{props.data.Salary}</b></lable>
+//    </p>
+//  </div>
+//}
 
-// function DisplayEmployees(props){
-//   const empList = props.employeeList;
+//function DisplayEmployees(props){
+//  const empList = props.employeeList;
 
-//   const listElements = empList.map((emp)=>
-//     <Employee key ={emp.Id} data={emp}></Employee>
-//   );
+//  const listElements = empList.map((emp)=>
+//    <Employee key ={emp.Id} data={emp}></Employee>
+//  );
 
-//   return(
-//     <div>
-//       {listElements}
-//     </div>
-//   );
-// }
+//  return(
+//    <div>
+//      {listElements}
+//    </div>
+//  );
+//}
 
-// const employees=[
-//   {Id:101, Name:'Abhinav', Location:'Banglore', Salary: 25000},
-//   {Id:102, Name:'Satish', Location:'Pune', Salary: 35000},
-//   {Id:103, Name:'Ajay', Location:'Mumbai', Salary: 45000}
-// ];
+//const employees=[
+//  {Id:101, Name:'Abhinav', Location:'Banglore', Salary: 25000},
+//  {Id:102, Name:'Satish', Location:'Pune', Salary: 35000},
+//  {Id:103, Name:'Ajay', Location:'Mumbai', Salary: 45000}
+//];
 
-// const element = <DisplayEmployees employeeList={employees}></DisplayEmployees>
-// const newRoot = createRoot(document.getElementById('root'));
-// newRoot.render(element);
+//const element = <DisplayEmployees employeeList={employees}></DisplayEmployees>
+//const newRoot = createRoot(document.getElementById('root'));
+//newRoot.render(element);
 
 
 //Practise Code 11 : Interaction Between React Components
 
-// const EmployeeContext = React.createContext({
-//   data:'',
-//   changeEmployeeInfo:()=> {}
-// });
+//const EmployeeContext = React.createContext({
+//  data:'',
+//  changeEmployeeInfo:()=> {}
+//});
 
-// class App extends React.Component{
-//   constructor(props){
-//     super(props);
-//     this.state={
-//       data:{
-//         Id : 101,
-//         Name : 'Pragim Tech',
-//         Location : 'Banglore',
-//         Salary : 32000
-//       },
-//       changeEmployeeInfo: this.updateEmployeeDetails
-//     };
-//   }
+//class App extends React.Component{
+//  constructor(props){
+//    super(props);
+//    this.state={
+//      data:{
+//        Id : 101,
+//        Name : 'Pragim Tech',
+//        Location : 'Banglore',
+//        Salary : 32000
+//      },
+//      changeEmployeeInfo: this.updateEmployeeDetails
+//    };
+//  }
 
-//   updateEmployeeDetails=()=>{
-//     this.setState({data: {Id:102}});
-//   }
+//  updateEmployeeDetails=()=>{
+//    this.setState({data: {Id:102}});
+//  }
 
-//   render(){
-//     return <div>
-//       <h2>Welcome to App Component</h2>
-//       <p>
-//         <label>Employee Id : <b>{this.state.data.Id}</b></label>
-//       </p>
-//       <EmployeeContext.Provider value={this.state}>
-//         <Employee></Employee>
-//       </EmployeeContext.Provider>
-//     </div>
-//   }
-// }
+//  render(){
+//    return <div>
+//      <h2>Welcome to App Component</h2>
+//      <p>
+//        <label>Employee Id : <b>{this.state.data.Id}</b></label>
+//      </p>
+//      <EmployeeContext.Provider value={this.state}>
+//        <Employee></Employee>
+//      </EmployeeContext.Provider>
+//    </div>
+//  }
+//}
 
-// class Employee extends React.Component{
-//   static contextType = EmployeeContext 
-//   render(){
-//     return <div>
-//       <h2>Welcome to Employee Component</h2>
-//       <p>
-//         <label>Employee Id : <b>{this.context.data.Id}</b></label>
-//       </p>
-//       <button onClick={this.context.changeEmployeeInfo}>Update</button>
-//     </div>
-//   }
-// }
+//class Employee extends React.Component{
+//  static contextType = EmployeeContext 
+//  render(){
+//    return <div>
+//      <h2>Welcome to Employee Component</h2>
+//      <p>
+//        <label>Employee Id : <b>{this.context.data.Id}</b></label>
+//      </p>
+//      <button onClick={this.context.changeEmployeeInfo}>Update</button>
+//    </div>
+//  }
+//}
 
-// const element = <App></App>
-// const newRoot = createRoot(document.getElementById('root'));
-// newRoot.render(element);
+//const element = <App></App>
+//const newRoot = createRoot(document.getElementById('root'));
+//newRoot.render(element);
 
 //Practise Code 10 : React Component Communication using context
 
-// const employeeContext = React.createContext();
+//const employeeContext = React.createContext();
 
-// class App extends React.Component{
-//   constructor(props){
-//     super(props);
-//     this.state={
-//       Id : 101,
-//       Name : 'Pragim Tech',
-//       Location : 'Banglore',
-//       Salary : 32000
-//     };
-//   }
+//class App extends React.Component{
+//  constructor(props){
+//    super(props);
+//    this.state={
+//      Id : 101,
+//      Name : 'Pragim Tech',
+//      Location : 'Banglore',
+//      Salary : 32000
+//    };
+//  }
 
-//   changeEmployeeData=()=>{
-//     this.setState({Id:102});
-//   }
+//  changeEmployeeData=()=>{
+//    this.setState({Id:102});
+//  }
 
-//   render(){
-//     return <div>
-//       <h2>Welcome to App Component</h2>
-//       <p>
-//         <label>Employee Id : <b>{this.state.Id}</b></label>
-//       </p>
-//       <employeeContext.Provider value={this.state}>
-//         <Employee></Employee>
-//       </employeeContext.Provider>
-//       <p>
-//         <button onClick={this.changeEmployeeData}>Update</button>
-//       </p>
-//     </div>
-//   }
-// }
+//  render(){
+//    return <div>
+//      <h2>Welcome to App Component</h2>
+//      <p>
+//        <label>Employee Id : <b>{this.state.Id}</b></label>
+//      </p>
+//      <employeeContext.Provider value={this.state}>
+//        <Employee></Employee>
+//      </employeeContext.Provider>
+//      <p>
+//        <button onClick={this.changeEmployeeData}>Update</button>
+//      </p>
+//    </div>
+//  }
+//}
 
-// class Employee extends React.Component{
-//   static contextType = employeeContext;
-//   render(){
-//     return <div>
-//       <h2>Welcome to Employee Component</h2>
-//       <p>
-//         <label>Employee Id : <b>{this.context.Id}</b></label>
-//       </p>
-//       <Salary></Salary>
-//     </div>
-//   }
-// }
+//class Employee extends React.Component{
+//  static contextType = employeeContext;
+//  render(){
+//    return <div>
+//      <h2>Welcome to Employee Component</h2>
+//      <p>
+//        <label>Employee Id : <b>{this.context.Id}</b></label>
+//      </p>
+//      <Salary></Salary>
+//    </div>
+//  }
+//}
 
-// class Salary extends React.Component{
-//   static contextType = employeeContext;
-//   render(){
-//     return <div>
-//       <h2>Welcome to Salary Component</h2>
-//       <p>
-//         <label>Employee Id : <b>{this.context.Id}</b></label>
-//       </p>
-//     </div>
-//   }
-// }
+//class Salary extends React.Component{
+//  static contextType = employeeContext;
+//  render(){
+//    return <div>
+//      <h2>Welcome to Salary Component</h2>
+//      <p>
+//        <label>Employee Id : <b>{this.context.Id}</b></label>
+//      </p>
+//    </div>
+//  }
+//}
 
-// const element = <App></App>
-// const newRoot = createRoot(document.getElementById('root'));
-// newRoot.render(element);
+//const element = <App></App>
+//const newRoot = createRoot(document.getElementById('root'));
+//newRoot.render(element);
 
 //Practise Code 9 : Interaction between React Components
 
-// class Employee extends React.Component {
-//   constructor(props) {
-//   super(props);
-//   this.state={
-//     updatedSalary: null
-//   }
-//   }
-
-//   getUpdatedSalary=(salary)=>{
-//     this.setState({updatedSalary : salary})
-//   }
-
-//    render() {
-//      return (
-//       <div>
-//          <h1>Employee Component...</h1>
-
-//          <p>
-//           <label>
-//             Employee ID : <b>{this.props.Id}</b>
-//            </label>
-//          </p>
-
-//          <p>
-//            <label>
-//              Employee Name : <b>{this.props.Name}</b>
-//            </label>
-//          </p>
-
-//          <p>
-//            <label>
-//              Employee Location : <b>{this.props.Location}</b>
-//            </label>
-//          </p>
-
-//          <p>
-//           <label>
-//              Employee Salary : <b>{this.props.Salary}</b>
-//            </label>
-//          </p>
-
-//          <p>
-//           <label>
-//              Updated Total Salary: <b>{this.state.updatedSalary}</b>
-//            </label>
-//          </p>
-
-//          <Salary BasicSalary={this.props.BasicSalary} HRA = {this.props.HRA}
-//                  SpecialAllowance = {this.props.SpecialAllowance}
-//                  onSalaryChanged ={this.getUpdatedSalary}></Salary>
-//        </div>
-//      );
-//   }
+//class Employee extends React.Component {
+//  constructor(props) {
+//  super(props);
+//  this.state={
+//    updatedSalary: null
+//  }
 //  }
 
-//  class Salary extends React.Component {
-//   constructor(props) {
-//     super(props);
-
-//     this.state = {
-//       basic: this.props.BasicSalary,
-//       hra: this.props.HRA,
-//       sa: this.props.SpecialAllowance
-//     };
-
-//     this.basicRef = React.createRef();
-//     this.hraRef = React.createRef();
-//     this.saRef = React.createRef();
-//   }
-
-//   updateSalary = () => {
-//     let salary =
-//       parseInt(this.basicRef.current.value) +
-//       parseInt(this.hraRef.current.value) +
-//       parseInt(this.saRef.current.value);
-
-//     this.props.onSalaryChanged(salary);
-//   };
+//  getUpdatedSalary=(salary)=>{
+//    this.setState({updatedSalary : salary})
+//  }
 
 //   render() {
 //     return (
-//       <div>
-//         <h1>Salary Details...</h1>
+//      <div>
+//         <h1>Employee Component...</h1>
 
 //         <p>
-//           <label>
-//             Basic Salary :
-//             <input
-//               type="text"
-//               ref={this.basicRef}
-//               defaultValue={this.state.basic}
-//             />
-//           </label>
-//         </p>
-
-//         <p>
-//           <label>
-//             HRA :
-//             <input
-//               type="text"
-//               ref={this.hraRef}
-//               defaultValue={this.state.hra}
-//             />
-//           </label>
-//         </p>
-
-//         <p>
-//           <label>
-//             Special Allowance :
-//             <input
-//               type="text"
-//               ref={this.saRef}
-//               defaultValue={this.state.sa}
-//             />
-//           </label>
-//         </p>
-
-//         <button onClick={this.updateSalary}>
-//           Update
-//         </button>
-//       </div>
-//     );
-//   }
-// }
-//  const element = <Employee Id="101" Name="Satish Shelar" Location="Airoli" Salary="43200" 
-//                           BasicSalary="20000" HRA="15000" SpecialAllowance="8200"></Employee>
-
-//  const newRoot = createRoot(document.getElementById('root'));
-//  newRoot.render(element);
-
-// Practise Code 8 : State In React Class Components
-
-// class CountCharacters extends React.Component{
-//   constructor(props){
-//     super(props);
-//     this.state={
-//       message:'',
-//       counter:10
-//     };
-//   } 
-
-//   onMessageChange(text){
-//     this.setState({
-//         message:'Message has ' + text.length + ' number of characters'
-//     });
-//   }
-
-//   render(){
-//     return <div>
-//       <h2>Welcome to Count Characters Component...</h2>
-//       <p>
-//         <label>Enter Message : <input type='text' 
-//               onChange={e => this.onMessageChange(e.target.value)}></input></label>
-//       </p>
-//       <p>
-//         <label>{this.state.message}</label>
-//       </p>
-//       <p>
-//         <label>{this.state.counter}</label>
-//       </p>
-//     </div>
-//   }
-// }
-
-// class Employee extends React.Component{
-//   state = {counter:0};
-//   addEmployee=()=>{
-//     this.setState({counter: this.state.counter + 1});
-//     //this.counter = this.counter + 1;
-//     // alert("Adding a new Employee");
-//     // alert("Add Employee Button is clicked " + this.counter + " times");
-//   }
-//   render(){
-//     return <div>
-//       <h2>Welcome to Employee Component...</h2>
-//       <p>
-//         <button onClick={this.addEmployee}>Add Employee</button>
-//       </p>
-//       <p>
-//         <label>Add Employee Button is clickd : <b>{this.state.counter}</b> times</label>
-//       </p>
-//     </div>
-//   }
-// }
-
-// const element = <CountCharacters></CountCharacters>
-// const newRoot = createRoot(document.getElementById('root'));
-// newRoot.render(element);
-
-// const newElement = <Employee></Employee>
-// const newRoot2 = createRoot(document.getElementById('app'));
-// newRoot2.render(newElement);
-
-//Practise Code 7 : React Class Components
-
-// class Employee extends React.Component {
-//   constructor(props) {
-//     super(props);
-//     console.log(this.props);
-//   }
-
-//   render() {
-//     return (
-//       <div>
-//         <h2>Employee Details...</h2>
-
-//         <p>
-//           <label>
-//             Employee ID : <b>{this.props.Id}</b>
+//          <label>
+//            Employee ID : <b>{this.props.Id}</b>
 //           </label>
 //         </p>
 
@@ -2314,138 +2125,327 @@ newroot.render(<Employee></Employee>);
 //         </p>
 
 //         <p>
-//           <label>
+//          <label>
 //             Employee Salary : <b>{this.props.Salary}</b>
 //           </label>
 //         </p>
 
-//         <Department
-//           DeptName={this.props.DeptName}
-//           HeadName={this.props.HeadName}
-//         />
-//       </div>
-//     );
-//   }
-// }
-
-// class Department extends React.Component {
-//   render() {
-//     return (
-//       <div>
-//         <h2>Department Details...</h2>
-
 //         <p>
-//           <label>
-//             Dept Name : <b>{this.props.DeptName}</b>
+//          <label>
+//             Updated Total Salary: <b>{this.state.updatedSalary}</b>
 //           </label>
 //         </p>
 
-//         <p>
-//           <label>
-//             Head Name : <b>{this.props.HeadName}</b>
-//           </label>
-//         </p>
+//         <Salary BasicSalary={this.props.BasicSalary} HRA = {this.props.HRA}
+//                 SpecialAllowance = {this.props.SpecialAllowance}
+//                 onSalaryChanged ={this.getUpdatedSalary}></Salary>
 //       </div>
 //     );
-//   }
+//  }
 // }
 
-// const element = (
-//   <Employee
-//     Id="101"
-//     Name="Pragim"
-//     Location="Thane"
-//     Salary="45000"
-//     DeptName="Development"
-//     HeadName="Neosoft Technologies"
-//   />
-// );
+// class Salary extends React.Component {
+//  constructor(props) {
+//    super(props);
+
+//    this.state = {
+//      basic: this.props.BasicSalary,
+//      hra: this.props.HRA,
+//      sa: this.props.SpecialAllowance
+//    };
+
+//    this.basicRef = React.createRef();
+//    this.hraRef = React.createRef();
+//    this.saRef = React.createRef();
+//  }
+
+//  updateSalary = () => {
+//    let salary =
+//      parseInt(this.basicRef.current.value) +
+//      parseInt(this.hraRef.current.value) +
+//      parseInt(this.saRef.current.value);
+
+//    this.props.onSalaryChanged(salary);
+//  };
+
+//  render() {
+//    return (
+//      <div>
+//        <h1>Salary Details...</h1>
+
+//        <p>
+//          <label>
+//            Basic Salary :
+//            <input
+//              type="text"
+//              ref={this.basicRef}
+//              defaultValue={this.state.basic}
+//            />
+//          </label>
+//        </p>
+
+//        <p>
+//          <label>
+//            HRA :
+//            <input
+//              type="text"
+//              ref={this.hraRef}
+//              defaultValue={this.state.hra}
+//            />
+//          </label>
+//        </p>
+
+//        <p>
+//          <label>
+//            Special Allowance :
+//            <input
+//              type="text"
+//              ref={this.saRef}
+//              defaultValue={this.state.sa}
+//            />
+//          </label>
+//        </p>
+
+//        <button onClick={this.updateSalary}>
+//          Update
+//        </button>
+//      </div>
+//    );
+//  }
+//}
+// const element = <Employee Id="101" Name="Satish Shelar" Location="Airoli" Salary="43200" 
+//                          BasicSalary="20000" HRA="15000" SpecialAllowance="8200"></Employee>
 
 // const newRoot = createRoot(document.getElementById('root'));
 // newRoot.render(element);
 
+// Practise Code 8 : State In React Class Components
+
+//class CountCharacters extends React.Component{
+//  constructor(props){
+//    super(props);
+//    this.state={
+//      message:'',
+//      counter:10
+//    };
+//  } 
+
+//  onMessageChange(text){
+//    this.setState({
+//        message:'Message has ' + text.length + ' number of characters'
+//    });
+//  }
+
+//  render(){
+//    return <div>
+//      <h2>Welcome to Count Characters Component...</h2>
+//      <p>
+//        <label>Enter Message : <input type='text' 
+//              onChange={e => this.onMessageChange(e.target.value)}></input></label>
+//      </p>
+//      <p>
+//        <label>{this.state.message}</label>
+//      </p>
+//      <p>
+//        <label>{this.state.counter}</label>
+//      </p>
+//    </div>
+//  }
+//}
+
+//class Employee extends React.Component{
+//  state = {counter:0};
+//  addEmployee=()=>{
+//    this.setState({counter: this.state.counter + 1});
+//    //this.counter = this.counter + 1;
+//    // alert("Adding a new Employee");
+//    // alert("Add Employee Button is clicked " + this.counter + " times");
+//  }
+//  render(){
+//    return <div>
+//      <h2>Welcome to Employee Component...</h2>
+//      <p>
+//        <button onClick={this.addEmployee}>Add Employee</button>
+//      </p>
+//      <p>
+//        <label>Add Employee Button is clickd : <b>{this.state.counter}</b> times</label>
+//      </p>
+//    </div>
+//  }
+//}
+
+//const element = <CountCharacters></CountCharacters>
+//const newRoot = createRoot(document.getElementById('root'));
+//newRoot.render(element);
+
+//const newElement = <Employee></Employee>
+//const newRoot2 = createRoot(document.getElementById('app'));
+//newRoot2.render(newElement);
+
+//Practise Code 7 : React Class Components
+
+//class Employee extends React.Component {
+//  constructor(props) {
+//    super(props);
+//    console.log(this.props);
+//  }
+
+//  render() {
+//    return (
+//      <div>
+//        <h2>Employee Details...</h2>
+
+//        <p>
+//          <label>
+//            Employee ID : <b>{this.props.Id}</b>
+//          </label>
+//        </p>
+
+//        <p>
+//          <label>
+//            Employee Name : <b>{this.props.Name}</b>
+//          </label>
+//        </p>
+
+//        <p>
+//          <label>
+//            Employee Location : <b>{this.props.Location}</b>
+//          </label>
+//        </p>
+
+//        <p>
+//          <label>
+//            Employee Salary : <b>{this.props.Salary}</b>
+//          </label>
+//        </p>
+
+//        <Department
+//          DeptName={this.props.DeptName}
+//          HeadName={this.props.HeadName}
+//        />
+//      </div>
+//    );
+//  }
+//}
+
+//class Department extends React.Component {
+//  render() {
+//    return (
+//      <div>
+//        <h2>Department Details...</h2>
+
+//        <p>
+//          <label>
+//            Dept Name : <b>{this.props.DeptName}</b>
+//          </label>
+//        </p>
+
+//        <p>
+//          <label>
+//            Head Name : <b>{this.props.HeadName}</b>
+//          </label>
+//        </p>
+//      </div>
+//    );
+//  }
+//}
+
+//const element = (
+//  <Employee
+//    Id="101"
+//    Name="Pragim"
+//    Location="Thane"
+//    Salary="45000"
+//    DeptName="Development"
+//    HeadName="Neosoft Technologies"
+//  />
+//);
+
+//const newRoot = createRoot(document.getElementById('root'));
+//newRoot.render(element);
+
 //Practise Code 6 : React Components Arrow Function
 
-// var DisplayEmployeeInfo=(employee)=>{
-//   return <div>
-//     <h1>Employee Details...</h1>
-//     <p>
-//       <label>Employee ID : <b>{employee.Id}</b></label>
-//     </p>
-//     <p>
-//       <label>Employee Name : <b>{employee.Name}</b></label>
-//     </p>
-//     <p>
-//       <label>Employee Location : <b>{employee.Location}</b></label>
-//     </p>
-//     <p>
-//       <label>Employee Salary : <b>{employee.Salary}</b></label>
-//     </p>
-//     <Department deptName={employee.deptName} headName={employee.headName}></Department>
-//   </div>;
-// }
+//var DisplayEmployeeInfo=(employee)=>{
+//  return <div>
+//    <h1>Employee Details...</h1>
+//    <p>
+//      <label>Employee ID : <b>{employee.Id}</b></label>
+//    </p>
+//    <p>
+//      <label>Employee Name : <b>{employee.Name}</b></label>
+//    </p>
+//    <p>
+//      <label>Employee Location : <b>{employee.Location}</b></label>
+//    </p>
+//    <p>
+//      <label>Employee Salary : <b>{employee.Salary}</b></label>
+//    </p>
+//    <Department deptName={employee.deptName} headName={employee.headName}></Department>
+//  </div>;
+//}
 
-// const Department = (deptInfo)=>{
-//   return <div>
-//     <p>
-//       <label>Dept Name : <b>{deptInfo.deptName}</b></label>
-//     </p>
-//     <p>
-//       <label>Dept Head : <b>{deptInfo.headName}</b></label>
-//     </p>
-//   </div>;
-// }
+//const Department = (deptInfo)=>{
+//  return <div>
+//    <p>
+//      <label>Dept Name : <b>{deptInfo.deptName}</b></label>
+//    </p>
+//    <p>
+//      <label>Dept Head : <b>{deptInfo.headName}</b></label>
+//    </p>
+//  </div>;
+//}
 
-// const element = <DisplayEmployeeInfo Id = "101" Name ="Pragim" Location ="Pune"
-// Salary ="25000" deptName="UI Dev" headName="Pragim Tech"></DisplayEmployeeInfo>
-// const newroot= createRoot(document.getElementById('root'));
-// newroot.render(element);
+//const element = <DisplayEmployeeInfo Id = "101" Name ="Pragim" Location ="Pune"
+//Salary ="25000" deptName="UI Dev" headName="Pragim Tech"></DisplayEmployeeInfo>
+//const newroot= createRoot(document.getElementById('root'));
+//newroot.render(element);
 
 
 //Practise Code 5 : React Components
 
-// function DisplayEmployeeInfo(employee){
-//   return <div>
-//     <p>
-//       <label>Employee ID : <b>{employee.Id}</b></label>
-//     </p>
-//     <p>
-//       <label>Employee Name : <b>{employee.Name}</b></label>
-//     </p>
-//     <p>
-//       <label>Employee Location : <b>{employee.Location}</b></label>
-//     </p>
-//     <p>
-//       <label>Employee ID : <b>{employee.Salary}</b></label>
-//     </p>
-//   </div>
-// }
-// const element = <DisplayEmployeeInfo Id = "101" Name ="Pragim" Location ="Pune"
-// Salary ="25000"></DisplayEmployeeInfo>
-// const newroot= createRoot(document.getElementById('root'));
-// newroot.render(element);
+//function DisplayEmployeeInfo(employee){
+//  return <div>
+//    <p>
+//      <label>Employee ID : <b>{employee.Id}</b></label>
+//    </p>
+//    <p>
+//      <label>Employee Name : <b>{employee.Name}</b></label>
+//    </p>
+//    <p>
+//      <label>Employee Location : <b>{employee.Location}</b></label>
+//    </p>
+//    <p>
+//      <label>Employee ID : <b>{employee.Salary}</b></label>
+//    </p>
+//  </div>
+//}
+//const element = <DisplayEmployeeInfo Id = "101" Name ="Pragim" Location ="Pune"
+//Salary ="25000"></DisplayEmployeeInfo>
+//const newroot= createRoot(document.getElementById('root'));
+//newroot.render(element);
 
 // Practise Code 3 : Without JSX
 
-// const element = React.createElement("h1",null, "Welcome to React Programming World...");
-// const newroot= createRoot(document.getElementById('root'));
-// newroot.render(element);
+//const element = React.createElement("h1",null, "Welcome to React Programming World...");
+//const newroot= createRoot(document.getElementById('root'));
+//newroot.render(element);
 
 //Practise Code 4 : Without JSX
 
-// const element = React.createElement("div", {className:"testClass"},
-// React.createElement("h1", null, "Welcome to react programming"),
-// React.createElement("h1", null, "Understanding the creation of elements")
-// );
-// const newroot= createRoot(document.getElementById('root'));
-// newroot.render(element);
+//const element = React.createElement("div", {className:"testClass"},
+//React.createElement("h1", null, "Welcome to react programming"),
+//React.createElement("h1", null, "Understanding the creation of elements")
+//);
+//const newroot= createRoot(document.getElementById('root'));
+//newroot.render(element);
 
-// const root = ReactDOM.createRoot(document.getElementById('root'));
-// root.render(
-//   <React.StrictMode>
-//     <App />
-//   </React.StrictMode>
-// );
+//const root = ReactDOM.createRoot(document.getElementById('root'));
+//root.render(
+//  <React.StrictMode>
+//    <App />
+//  </React.StrictMode>
+//);
 
 // // If you want to start measuring performance in your app, pass a function
 // // to log results (for example: reportWebVitals(console.log))
@@ -2454,20 +2454,20 @@ newroot.render(<Employee></Employee>);
 
 //Practise Code 1 : With JSX
 
-// const element = <h1 className='testClass'>Welcome To React Programming...</h1>;
-// const root = createRoot(document.getElementById('root'));
-// root.render(element);
-// const newElement = <h2 className='testClass'>Undestanding the creation of elements in React...</h2>;
-// const newroot= createRoot(document.getElementById('app'));
-// newroot.render(newElement);
+const element = <h1 className='testClass'>Welcome To React Programming...</h1>;
+const root = createRoot(document.getElementById('root'));
+root.render(element);
+const newElement = <h2 className='testClass'>Undestanding the creation of elements in React...</h2>;
+const newroot= createRoot(document.getElementById('app'));
+newroot.render(newElement);
 
 //Practise Code 2 : With JSX
 
-// const element = (
-//   <div className='testClass'>
-//       <h1>Welcome to React Programming...</h1>
-//       <h1>Understanding the Creation of React Elements...</h1>
-//   </div>
-// );
-// const newroot= createRoot(document.getElementById('root'));
-// newroot.render(element);
+//const element = (
+//  <div className='testClass'>
+//      <h1>Welcome to React Programming...</h1>
+//      <h1>Understanding the Creation of React Elements...</h1>
+//  </div>
+//);
+//const newroot= createRoot(document.getElementById('root'));
+//newroot.render(element);
